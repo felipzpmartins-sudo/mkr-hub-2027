@@ -1,6 +1,6 @@
-// Cena cinematográfica: pôr do sol sobre um mar de nuvens, com relevo escuro em primeiro
-// plano, névoa, grão de filme e vinheta. As imagens são geradas por
-// scripts/generate-atmosphere.mjs e animadas só com CSS (ver src/styles/scene.css).
+// Fundo tecnológico: brilhos violeta, magenta e ciano à deriva, grade técnica com
+// marcas de mira, piso em perspectiva (só no herói), varredura de scanner, grão e
+// vinheta. Tudo em CSS (ver src/styles/scene.css); --px/--py vêm do PointerFx.
 export function Scene({
   variant = "hero",
   fixed = false,
@@ -16,14 +16,12 @@ export function Scene({
       data-parallax=""
       aria-hidden="true"
     >
-      <div className="scene-stage">
-        <div className="scene-layer scene-sky" />
-        <div className="scene-layer scene-rays" />
-        <div className="scene-layer scene-sun" />
-        <div className="scene-layer scene-clouds" />
-        <div className="scene-layer scene-mist" />
-        <div className="scene-layer scene-ridge" />
-      </div>
+      <div className="scene-glow scene-glow-a" />
+      <div className="scene-glow scene-glow-b" />
+      <div className="scene-glow scene-glow-c" />
+      <div className="scene-grid" />
+      {variant === "hero" && <div className="scene-floor" />}
+      <div className="scene-scan" />
       <div className="scene-shade" />
       <div className="scene-grain" />
     </div>

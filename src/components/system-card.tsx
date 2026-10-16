@@ -10,6 +10,7 @@ import {
   UserPlus,
 } from "lucide-react";
 import { Badge } from "./ui";
+import { HudFrame } from "./hud";
 import { launchSystem, requestMakerWalletAccess } from "@/app/actions/systems";
 import { LaunchButton } from "./submit-button";
 
@@ -58,6 +59,7 @@ export function SystemCard({ system, access }: { system: CardSystem; access: Car
     }[access?.role ?? ""] || access?.role;
   return (
     <article className="system-card" data-spotlight="">
+      <HudFrame />
       <div className="system-card-top">
         <SystemIcon icon={system.icon} />
         <Badge value={system.status} />

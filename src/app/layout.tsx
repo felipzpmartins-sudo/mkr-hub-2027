@@ -1,14 +1,24 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo } from "next/font/google";
+import { Archivo, Geist_Mono, Unbounded } from "next/font/google";
 import { PointerFx } from "@/components/pointer-fx";
 import "./globals.css";
 
-// Archivo é variável em largura (wdth) e peso: a largura expandida dá o ar "extended"
-// dos títulos gigantes, e a largura normal serve para o texto corrido.
+// Três vozes tipográficas: Unbounded (títulos e wordmark, largo e futurista),
+// Archivo (texto corrido) e Geist Mono (rótulos de interface no estilo HUD).
+const unbounded = Unbounded({
+  subsets: ["latin"],
+  variable: "--font-display",
+  display: "swap",
+});
 const archivo = Archivo({
   subsets: ["latin"],
   axes: ["wdth"],
   variable: "--font-archivo",
+  display: "swap",
+});
+const geistMono = Geist_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
   display: "swap",
 });
 
@@ -17,11 +27,15 @@ export const metadata: Metadata = {
   description: "Todos os seus sistemas em um só lugar.",
   robots: { index: false, follow: false },
 };
-export const viewport: Viewport = { themeColor: "#0b0908", colorScheme: "dark" };
+export const viewport: Viewport = { themeColor: "#07060f", colorScheme: "dark" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="pt-BR" className={archivo.variable} data-scroll-behavior="smooth">
+    <html
+      lang="pt-BR"
+      className={`${unbounded.variable} ${archivo.variable} ${geistMono.variable}`}
+      data-scroll-behavior="smooth"
+    >
       <body>
         <a href="#main-content" className="skip-link">
           Pular para o conteúdo

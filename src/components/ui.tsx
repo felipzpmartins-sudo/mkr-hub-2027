@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { ArrowLeft, CircleDashed } from "lucide-react";
 import type { ReactNode } from "react";
+import { Decode } from "./decode";
+import { Barcode } from "./hud";
 
 export function PageHeading({
   eyebrow,
@@ -17,10 +19,17 @@ export function PageHeading({
     <div className="page-heading">
       <div>
         {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-        <h1>{title}</h1>
+        <h1>
+          <Decode text={title} />
+        </h1>
         <p className="muted">{description}</p>
       </div>
       {action}
+      <div className="heading-rule" aria-hidden="true">
+        <span>MKR/HUB</span>
+        <span className="heading-rule-track" />
+        <Barcode />
+      </div>
     </div>
   );
 }

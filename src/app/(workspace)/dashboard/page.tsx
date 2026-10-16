@@ -1,12 +1,17 @@
 import type { CSSProperties } from "react";
-import { Activity, ArrowDown, Layers3, Sparkles } from "lucide-react";
+import { ArrowDown } from "lucide-react";
 import { requireUser } from "@/services/authorization";
 import { findWorkspaceSystems } from "@/repositories/systems";
-import { Asterisk } from "@/components/asterisk";
+import { Core } from "@/components/core";
+import { Decode } from "@/components/decode";
+import { HudFrame } from "@/components/hud";
+import { LiveClock } from "@/components/live-clock";
 import { Scene } from "@/components/scene";
 import { SystemCard } from "@/components/system-card";
 
 export const metadata = { title: "Dashboard" };
+
+const pad = (value: number) => String(value).padStart(2, "0");
 
 export default async function DashboardPage({
   searchParams,
@@ -20,6 +25,7 @@ export default async function DashboardPage({
     (entry) => entry.system.status === "ONLINE" && entry.system.url,
   ).length;
   const firstName = user.name.trim().split(/\s+/)[0] || "";
+  const role = user.hubRole === "ADMIN" ? "Administrador" : user.jobTitle || "Colaborador";
 
   return (
     <div className="dashboard-page">
@@ -27,41 +33,50 @@ export default async function DashboardPage({
         <Scene variant="hero" />
         <div className="dashboard-hero-top">
           <p className="dashboard-kicker">
-            <Sparkles size={13} /> SEU ECOSSISTEMA DE TRABALHO
+            <span className="hud-index">[01]</span> SEU ECOSSISTEMA DE TRABALHO
           </p>
-          <span className="status-chip">
-            <span className="live-dot" /> {online} online agora
-          </span>
+          <div className="hero-telemetry">
+            <LiveClock />
+            <span className="status-chip">
+              <span className="live-dot" /> Sessão protegida
+            </span>
+          </div>
         </div>
+
         <div className="dashboard-hero-body">
-          <h1 className="greeting" style={{ "--chars": firstName.length } as CSSProperties}>
-            <span className="greeting-lead line">
-              <span>Bem-vindo,</span>
-            </span>
-            <span className="greeting-name line">
-              <span>
-                {firstName}
-                <span className="greeting-dot">.</span>
+          <div className="hero-copy">
+            <h1 className="greeting" style={{ "--chars": firstName.length + 1 } as CSSProperties}>
+              <span className="greeting-lead">Bem-vindo,</span>{" "}
+              <span className="greeting-name">
+                <Decode text={`${firstName}.`} delay={250} />
               </span>
-            </span>
-          </h1>
-          <Asterisk className="greeting-star" />
-          <div className="dashboard-hero-aside">
-            <p>Todos os seus sistemas em um só lugar.</p>
-            <div className="dashboard-hero-metrics">
-              <span>
-                <Layers3 size={14} /> {systems.length} sistemas no HUB
-              </span>
-              <span>
-                <Activity size={14} /> {online} online agora
-              </span>
-            </div>
+            </h1>
+            <p className="hero-lede">Todos os seus sistemas em um só lugar.</p>
             <a href="#sistemas" className="pill-cta">
               Ver meus sistemas
               <span className="pill-cta-icon">
                 <ArrowDown size={16} />
               </span>
             </a>
+          </div>
+
+          <div className="hero-visual">
+            <Core labels={["Workspace MKR", "Acesso único", "Sessão ativa"]} />
+            <div className="hero-stats">
+              <div className="stat-card">
+                <HudFrame />
+                <span className="stat-value">{pad(systems.length)}</span>
+                <span className="stat-label">sistemas no HUB</span>
+              </div>
+              <div className="stat-card">
+                <span className="stat-value">{pad(online)}</span>
+                <span className="stat-label">online agora</span>
+              </div>
+              <div className="stat-card stat-card-role">
+                <span className="stat-label">Seu perfil</span>
+                <span className="stat-role">{role}</span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -75,7 +90,7 @@ export default async function DashboardPage({
             acesso.
           </p>
         </div>
-        <span className="dashboard-count">{systems.length} disponíveis</span>
+        <span className="dashboard-count">{pad(systems.length)} disponíveis</span>
       </div>
 
       {notice === "wallet-requested" && (

@@ -1,4 +1,5 @@
 import { requireUser } from "@/services/authorization";
+import { Barcode } from "@/components/hud";
 import { Scene } from "@/components/scene";
 import { TopNav } from "@/components/top-nav";
 import { canViewAccountDirectory } from "@/lib/account-directory";
@@ -25,7 +26,8 @@ export default async function WorkspaceLayout({ children }: { children: React.Re
           <span>
             MKR HUB <span className="footer-divider">/</span> Seu trabalho, conectado.
           </span>
-          <span>
+          <Barcode />
+          <span className="mono">
             <span className="live-dot" /> Workspace corporativo
           </span>
         </div>

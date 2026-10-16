@@ -6,7 +6,7 @@ export default function NotFound() {
     <main id="main-content" className="standalone-state">
       <Scene variant="hero" fixed />
       <div className="standalone-inner">
-        <p className="standalone-code" aria-hidden="true">
+        <p className="standalone-code" data-text="404" aria-hidden="true">
           404
         </p>
         <span className="section-kicker">404 · MKR HUB</span>

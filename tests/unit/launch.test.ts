@@ -249,4 +249,32 @@ describe("system catalog launch", () => {
       }),
     );
   });
+
+  it("never links a Maker Wallet account that was never authorized (RESTRICTED)", async () => {
+    mocks.system.mockResolvedValue({
+      ...onlineSystem,
+      slug: "maker-wallet",
+      url: "https://wallet.example.com",
+    });
+    mocks.access.mockResolvedValue({
+      id: "pending-wallet-access",
+      enabled: false,
+      status: "ACTIVE",
+      externalSubject: null,
+      role: "USER",
+    });
+    // Anyone could have self-registered this e-mail on the wallet.
+    mocks.findWallet.mockResolvedValue({
+      subject: "self-registered-wallet-user",
+      email: "pessoa@example.com",
+      name: "Robo",
+      role: "RESTRICTED",
+      accessToken: "wallet-token",
+    });
+
+    await expect(requestMakerWalletAccess()).rejects.toThrow(
+      "REDIRECT:/dashboard?notice=wallet-request-pending",
+    );
+    expect(mocks.accessUpsert).not.toHaveBeenCalled();
+  });
 });

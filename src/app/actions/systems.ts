@@ -155,8 +155,11 @@ export async function requestMakerWalletAccess() {
   });
   if (existing?.enabled && existing.status === "ACTIVE") redirect("/dashboard");
 
-  const existingWalletAccount =
+  const foundWalletAccount =
     existing?.status === "REVOKED" ? null : await findExistingMakerWalletAccount(user.email);
+  // Uma conta RESTRICTED nunca foi autorizada: segue o fluxo de aprovação normal.
+  const existingWalletAccount =
+    foundWalletAccount?.role === "RESTRICTED" ? null : foundWalletAccount;
   if (existingWalletAccount) {
     const role = existingWalletAccount.role === "ADMIN" ? "ADMIN" : "USER";
     const ipAddress = await requestIp();

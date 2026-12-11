@@ -695,6 +695,9 @@ async function signUpToSupabase(
 }
 
 export async function provisionMakerWalletUser(identity: MakerWalletIdentity) {
+  // RESTRICTED = conta do Wallet nunca autorizada (antes qualquer pessoa podia se cadastrar
+  // com qualquer e-mail). Ela não pode criar usuário no HUB nem entrar em um que já exista.
+  if (identity.role === "RESTRICTED") return null;
   const system = await db.system.findUnique({ where: { slug: WALLET_SYSTEM_SLUG } });
   if (!system) return null;
 
